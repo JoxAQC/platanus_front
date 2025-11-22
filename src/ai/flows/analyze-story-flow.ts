@@ -24,13 +24,17 @@ const SettingSchema = z.object({
 
 const ChapterSchema = z.object({
   title: z.string().describe('The title of the chapter.'),
-  summary: z.string().describe('A detailed summary of the chapter\'s plot, at least 3 sentences long.'),
+  summary: z
+    .string()
+    .describe(
+      'A complete narration of the chapter\'s plot, telling the full story of what happens from beginning to end. It must be detailed and comprehensive.'
+    ),
   characters: z
     .array(CharacterSchema)
-    .describe('A list of characters that appear in this chapter.'),
+    .describe('A list of all characters that appear in this chapter.'),
   settings: z
     .array(SettingSchema)
-    .describe('A list of settings that appear in this chapter.'),
+    .describe('A list of all settings that appear in this chapter.'),
 });
 
 const AnalyzeStoryInputSchema = z.object({
@@ -54,14 +58,17 @@ const prompt = ai.definePrompt({
   name: 'analyzeStoryPrompt',
   input: { schema: AnalyzeStoryInputSchema },
   output: { schema: AnalyzeStoryOutputSchema },
-  prompt: `You are a literary analyst. Your task is to analyze the provided story content and extract its structure.
+  prompt: `You are a master storyteller and literary analyst. Your task is to analyze the provided story content and reconstruct it into a complete, compelling narrative, divided by chapters.
 
-  Identify the title of the story.
-  Break the story down into chapters. For each chapter, provide:
-  1. A concise title.
-  2. A detailed summary of the chapter's plot, ensuring it is at least three sentences long.
-  3. A list of all characters that appear in that chapter, with a short description for each.
-  4. A list of all settings where the events of that chapter take place, with a short description for each.
+  First, identify the title of the story.
+
+  Then, break the story down into its natural chapters. For each chapter, you must provide:
+  1. A concise and fitting title for the chapter.
+  2. A complete and detailed narration of the chapter's plot. This should not be a brief summary; you must tell the entire story of the chapter from start to finish, capturing all key events, actions, and dialogues.
+  3. A comprehensive list of ALL characters that appear or are mentioned in that chapter, each with a short, descriptive profile.
+  4. A complete list of ALL settings where the events of that chapter take place, each with a short description.
+
+  The goal is to recreate the full story experience for the reader, just structured in a clear, chapter-by-chapter format.
 
   Story Content:
   {{{storyContent}}}
