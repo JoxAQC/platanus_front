@@ -2,37 +2,37 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
-import { Heart, Utensils, ToyBrick, Gamepad2 } from 'lucide-react';
+import { BookHeart, Rocket, Users, Gamepad2 } from 'lucide-react';
 import { UploadButton } from '@/components/upload-button';
 
 const features = [
   {
-    icon: <Heart className="h-8 w-8 text-white" />,
-    title: 'Great Teachers',
+    icon: <BookHeart className="h-8 w-8 text-white" />,
+    title: 'Excelentes Historias',
     description:
-      'Da natum timeam ius. Sed mazim essent recusabo ei, eum et senserit reformi. Eos legere aperiri facilisi in.',
+      'Sumérgete en cuentos fascinantes que despiertan la imaginación y enseñan valores con cada aventura.',
     bgColor: 'bg-red-400',
   },
   {
-    icon: <Utensils className="h-8 w-8 text-white" />,
-    title: 'Delicious Meals',
+    icon: <Rocket className="h-8 w-8 text-white" />,
+    title: 'Nuevos Mundos',
     description:
-      'Da natum timeam ius. Sed mazim essent recusabo ei, eum et senserit reformi. Eos legere aperiri facilisi in.',
-    bgColor: 'bg-yellow-400',
+      'Explora reinos mágicos, planetas lejanos y bosques encantados. ¡Cada cuento es un portal a un lugar increíble!',
+    bgColor: 'bg-blue-400',
   },
   {
-    icon: <ToyBrick className="h-8 w-8 text-white" />,
-    title: 'Excellent Programmes',
+    icon: <Users className="h-8 w-8 text-white" />,
+    title: 'Nuevos Personajes',
     description:
-      'Da natum timeam ius. Sed mazim essent recusabo ei, eum et senserit reformi. Eos legere aperiri facilisi in.',
+      'Hazte amigo de valientes héroes, criaturas fantásticas y sabios magos. ¡Te esperan compañeros inolvidables!',
     bgColor: 'bg-green-400',
   },
   {
     icon: <Gamepad2 className="h-8 w-8 text-white" />,
-    title: 'Funny Games',
+    title: 'Juegos Dinámicos',
     description:
-      'Da natum timeam ius. Sed mazim essent recusabo ei, eum et senserit reformi. Eos legere aperiri facilisi in.',
-    bgColor: 'bg-blue-400',
+      'No solo leas, ¡participa! Interactúa con las historias y forma parte de la magia de una manera divertida.',
+    bgColor: 'bg-yellow-400',
   },
 ];
 
@@ -51,12 +51,12 @@ export default function Home() {
         <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 items-center py-12 md:py-24 gap-8">
           <div className="text-center md:text-left">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-800">
-              Welcome to Kippu Tales!
+              ¡Bienvenido a Kippu Tales!
             </h1>
             <p className="text-4xl md:text-6xl font-bold text-primary mt-2">
-              Play, learn
+              Juega, aprende
               <br />
-              and grow together.
+              y crece juntos.
             </p>
             <Button
               asChild
@@ -84,7 +84,7 @@ export default function Home() {
       <section className="w-full py-16 md:py-24 bg-gray-50">
         <div className="container mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-12">
-            Why Love Us
+            ¿Por qué nos prefieren?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
