@@ -5,7 +5,7 @@ import { Header } from '@/components/layout/header';
 import { UploadButton } from '@/components/upload-button';
 
 export const metadata: Metadata = {
-  title: 'Kiddie',
+  title: 'Kippu Tales',
   description: 'Play, learn and grow together.',
 };
 
@@ -38,3 +38,4 @@ export default function RootLayout({
       </body>
     </html>
   );
+}

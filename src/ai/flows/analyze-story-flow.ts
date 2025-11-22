@@ -24,7 +24,7 @@ const SettingSchema = z.object({
 
 const ChapterSchema = z.object({
   title: z.string().describe('The title of the chapter.'),
-  summary: z.string().describe('A brief summary of the chapter.'),
+  summary: z.string().describe('A detailed summary of the chapter\'s plot, at least 3 sentences long.'),
   characters: z
     .array(CharacterSchema)
     .describe('A list of characters that appear in this chapter.'),
@@ -59,7 +59,7 @@ const prompt = ai.definePrompt({
   Identify the title of the story.
   Break the story down into chapters. For each chapter, provide:
   1. A concise title.
-  2. A brief summary.
+  2. A detailed summary of the chapter's plot, ensuring it is at least three sentences long.
   3. A list of all characters that appear in that chapter, with a short description for each.
   4. A list of all settings where the events of that chapter take place, with a short description for each.
 

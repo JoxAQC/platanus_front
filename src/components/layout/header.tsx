@@ -1,15 +1,15 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Home, LayoutDashboard, Menu } from 'lucide-react';
+import { Home, Library, Menu } from 'lucide-react';
 
 export function Header() {
   const navLinks = [
     { href: '/', label: 'Home', icon: <Home className="h-5 w-5" /> },
     {
-      href: '/dashboard',
-      label: 'Dashboard',
-      icon: <LayoutDashboard className="h-5 w-5" />,
+      href: '/library',
+      label: 'Biblioteca',
+      icon: <Library className="h-5 w-5" />,
     },
   ];
 
@@ -17,10 +17,8 @@ export function Header() {
     <nav className="hidden items-center gap-1 md:flex">
       {navLinks.map((link) => (
         <Button
-          variant={link.href === '/' ? 'secondary' : 'ghost'}
-          className={`${
-            link.href === '/' ? 'bg-primary/90 text-primary-foreground' : ''
-          } hover:bg-primary/80`}
+          variant={'ghost'}
+          className={`hover:bg-primary/80`}
           key={link.label}
           asChild
         >
@@ -37,7 +35,7 @@ export function Header() {
     <nav className="flex flex-col gap-4 pt-10">
       <Link href="/" className="mb-4 flex items-center justify-center gap-2">
         <span className="font-headline text-2xl font-bold text-primary">
-          Kiddie
+          Kippu Tales
         </span>
       </Link>
       {navLinks.map((link) => (
@@ -61,7 +59,7 @@ export function Header() {
       <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <span className="font-headline text-2xl font-bold text-primary">
-            Kiddie
+            Kippu Tales
           </span>
         </Link>
 

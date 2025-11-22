@@ -51,7 +51,7 @@ export default function Home() {
         <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 items-center py-12 md:py-24 gap-8">
           <div className="text-center md:text-left">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-800">
-              Welcome to Kiddie!
+              Welcome to Kippu Tales!
             </h1>
             <p className="text-4xl md:text-6xl font-bold text-primary mt-2">
               Play, learn
@@ -61,9 +61,9 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="mt-8 bg-yellow-400 text-gray-800 hover:bg-yellow-500"
+              className="mt-8 bg-primary text-primary-foreground hover:bg-primary/90"
             >
-              <Link href="/dashboard">Comenzar Aventura</Link>
+              <Link href="/library">Comenzar Aventura</Link>
             </Button>
           </div>
           <div className="relative h-64 md:h-96">
