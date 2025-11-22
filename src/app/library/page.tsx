@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import {
   Card,
@@ -48,13 +49,24 @@ export default function LibraryPage() {
       }}
     >
       <div className="container mx-auto max-w-6xl p-4 md:p-8">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-800">
-            Cuentos Infantiles
-          </h1>
-          <p className="text-lg text-gray-600 mt-2">
-            Cuentos infantiles para niños
-          </p>
+        <div className="relative mb-8 h-48 w-full overflow-hidden rounded-2xl md:h-64">
+          <Image
+            src="https://picsum.photos/seed/library-banner/1200/400"
+            alt="Banner de la biblioteca de cuentos"
+            fill
+            className="object-cover"
+            data-ai-hint="kids reading books"
+            priority
+          />
+          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white">
+            <h1 className="text-4xl font-bold md:text-6xl">
+              Cuentos Infantiles
+            </h1>
+            <p className="mt-2 text-lg md:text-xl">
+              Un mundo de aventuras te espera
+            </p>
+          </div>
         </div>
 
         <div className="mb-8 mx-auto max-w-lg flex gap-2">
