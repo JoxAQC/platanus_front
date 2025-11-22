@@ -63,7 +63,7 @@ export default function Home() {
               size="lg"
               className="mt-8 bg-yellow-400 text-gray-800 hover:bg-yellow-500"
             >
-              <Link href="/dashboard">Join Kiddie</Link>
+              <Link href="/dashboard">Comenzar Aventura</Link>
             </Button>
           </div>
           <div className="relative h-64 md:h-96">

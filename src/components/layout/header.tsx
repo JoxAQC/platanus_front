@@ -1,28 +1,25 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Home, Newspaper, FileText, Phone, CreditCard, Info, Menu, LayoutDashboard } from 'lucide-react';
+import { Home, LayoutDashboard, Menu } from 'lucide-react';
 
 export function Header() {
   const navLinks = [
     { href: '/', label: 'Home', icon: <Home className="h-5 w-5" /> },
-    { href: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
-    { href: '#', label: 'Blog', icon: <Newspaper className="h-5 w-5" /> },
-    { href: '#', label: 'Pages', icon: <FileText className="h-5 w-5" /> },
-    { href: '#', label: 'Contact', icon: <Phone className="h-5 w-5" /> },
-    { href: '#', label: 'Plans', icon: <CreditCard className="h-5 w-5" /> },
-    { href: '#', label: 'About', icon: <Info className="h-5 w-5" /> },
+    {
+      href: '/dashboard',
+      label: 'Dashboard',
+      icon: <LayoutDashboard className="h-5 w-5" />,
+    },
   ];
 
   const desktopNav = (
     <nav className="hidden items-center gap-1 md:flex">
       {navLinks.map((link) => (
         <Button
-          variant={link.label === 'Home' ? 'secondary' : 'ghost'}
+          variant={link.href === '/' ? 'secondary' : 'ghost'}
           className={`${
-            link.label === 'Home'
-              ? 'bg-primary/90 text-primary-foreground'
-              : ''
+            link.href === '/' ? 'bg-primary/90 text-primary-foreground' : ''
           } hover:bg-primary/80`}
           key={link.label}
           asChild
@@ -36,28 +33,28 @@ export function Header() {
     </nav>
   );
 
-    const mobileNav = (
-        <nav className="flex flex-col gap-4 pt-10">
-            <Link href="/" className="mb-4 flex items-center justify-center gap-2">
-                <span className="font-headline text-2xl font-bold text-primary">
-                    Kiddie
-                </span>
-            </Link>
-            {navLinks.map((link) => (
-                <Button
-                    variant="ghost"
-                    key={link.label}
-                    asChild
-                    className="w-full justify-start text-lg"
-                >
-                    <Link href={link.href} className="flex items-center gap-4">
-                        {link.icon}
-                        <span>{link.label}</span>
-                    </Link>
-                </Button>
-            ))}
-        </nav>
-    );
+  const mobileNav = (
+    <nav className="flex flex-col gap-4 pt-10">
+      <Link href="/" className="mb-4 flex items-center justify-center gap-2">
+        <span className="font-headline text-2xl font-bold text-primary">
+          Kiddie
+        </span>
+      </Link>
+      {navLinks.map((link) => (
+        <Button
+          variant="ghost"
+          key={link.label}
+          asChild
+          className="w-full justify-start text-lg"
+        >
+          <Link href={link.href} className="flex items-center gap-4">
+            {link.icon}
+            <span>{link.label}</span>
+          </Link>
+        </Button>
+      ))}
+    </nav>
+  );
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -74,13 +71,11 @@ export function Header() {
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6"/>
+                <Menu className="h-6 w-6" />
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
-              {mobileNav}
-            </SheetContent>
+            <SheetContent side="right">{mobileNav}</SheetContent>
           </Sheet>
         </div>
       </div>
