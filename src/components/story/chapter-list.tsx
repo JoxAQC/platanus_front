@@ -7,7 +7,7 @@ import {
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Users, Pin } from 'lucide-react';
+import { Users, Pin, BookText } from 'lucide-react';
 
 interface Character {
   name: string;
@@ -56,7 +56,7 @@ export function ChapterList({ chapters }: { chapters: Chapter[] }) {
                 )}
                 <div>
                   <p className="text-left font-semibold text-lg">
-                    Chapter {chapter.id}
+                    Capítulo {chapter.id}
                   </p>
                   <p className="text-left text-muted-foreground">
                     {chapter.title}
@@ -65,15 +65,27 @@ export function ChapterList({ chapters }: { chapters: Chapter[] }) {
               </div>
             </AccordionTrigger>
             <AccordionContent className="p-6">
-              <p className="mb-6 text-base text-foreground/80">{chapter.summary}</p>
-              
+              <div className="mb-6">
+                <h4 className="mb-2 flex items-center text-lg font-semibold">
+                  <BookText className="mr-2 h-5 w-5" /> Trama del Capítulo
+                </h4>
+                <p className="text-base text-foreground/80">
+                  {chapter.summary}
+                </p>
+              </div>
+
               <div className="grid gap-6 md:grid-cols-2">
                 <div>
-                  <h4 className="mb-4 flex items-center text-lg font-semibold"><Users className="mr-2 h-5 w-5" /> Characters</h4>
+                  <h4 className="mb-4 flex items-center text-lg font-semibold">
+                    <Users className="mr-2 h-5 w-5" /> Personajes
+                  </h4>
                   <div className="space-y-4">
                     {chapter.characters.map(character => (
-                      <div key={character.name} className="flex items-center gap-3">
-                         <Avatar className="h-12 w-12">
+                      <div
+                        key={character.name}
+                        className="flex items-center gap-3"
+                      >
+                        <Avatar className="h-12 w-12">
                           <AvatarImage
                             src={`https://picsum.photos/seed/${character.name.replace(
                               /\s+/g,
@@ -82,29 +94,45 @@ export function ChapterList({ chapters }: { chapters: Chapter[] }) {
                             alt={character.name}
                             data-ai-hint="character portrait"
                           />
-                          <AvatarFallback>{character.name.charAt(0)}</AvatarFallback>
+                          <AvatarFallback>
+                            {character.name.charAt(0)}
+                          </AvatarFallback>
                         </Avatar>
                         <div>
                           <p className="font-bold">{character.name}</p>
-                          <p className="text-sm text-muted-foreground">{character.description}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {character.description}
+                          </p>
                         </div>
                       </div>
                     ))}
-                     {chapter.characters.length === 0 && <p className="text-sm text-muted-foreground">No characters identified in this chapter.</p>}
+                    {chapter.characters.length === 0 && (
+                      <p className="text-sm text-muted-foreground">
+                        No se identificaron personajes en este capítulo.
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 <div>
-                   <h4 className="mb-4 flex items-center text-lg font-semibold"><Pin className="mr-2 h-5 w-5" /> Settings</h4>
-                   <div className="space-y-3">
-                      {chapter.settings.map(setting => (
-                        <div key={setting.name}>
-                          <p className="font-bold">{setting.name}</p>
-                          <p className="text-sm text-muted-foreground">{setting.description}</p>
-                        </div>
-                      ))}
-                      {chapter.settings.length === 0 && <p className="text-sm text-muted-foreground">No settings identified in this chapter.</p>}
-                   </div>
+                  <h4 className="mb-4 flex items-center text-lg font-semibold">
+                    <Pin className="mr-2 h-5 w-5" /> Escenarios
+                  </h4>
+                  <div className="space-y-3">
+                    {chapter.settings.map(setting => (
+                      <div key={setting.name}>
+                        <p className="font-bold">{setting.name}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {setting.description}
+                        </p>
+                      </div>
+                    ))}
+                    {chapter.settings.length === 0 && (
+                      <p className="text-sm text-muted-foreground">
+                        No se identificaron escenarios en este capítulo.
+                      </p>
+                    )}
+                  </div>
                 </div>
               </div>
             </AccordionContent>
