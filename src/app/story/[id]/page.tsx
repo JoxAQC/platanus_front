@@ -2,7 +2,6 @@
 
 import { ChapterList } from '@/components/story/chapter-list';
 import { CharacterList } from '@/components/story/character-list';
-import { StoryVisualizer } from '@/components/story/story-visualizer';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { analyzeStory } from '@/ai/flows/analyze-story-flow';
 import { Chapter } from '@/lib/types';
@@ -82,11 +81,8 @@ export default async function StoryPage({
         Explore the elements of your story.
       </p>
 
-      <Tabs defaultValue="visualizer" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 rounded-xl md:w-[400px]">
-          <TabsTrigger value="visualizer" className="rounded-lg">
-            Visualizer
-          </TabsTrigger>
+      <Tabs defaultValue="chapters" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 rounded-xl md:w-[300px]">
           <TabsTrigger value="chapters" className="rounded-lg">
             Chapters
           </TabsTrigger>
@@ -94,9 +90,6 @@ export default async function StoryPage({
             Characters
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="visualizer" className="mt-6">
-          <StoryVisualizer content={storyData.content} />
-        </TabsContent>
         <TabsContent value="chapters" className="mt-6">
           <ChapterList chapters={storyData.chapters} />
         </TabsContent>

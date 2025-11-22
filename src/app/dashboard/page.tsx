@@ -63,7 +63,7 @@ export default function DashboardPage() {
           <UploadCloud className="mb-4 h-12 w-12 text-muted-foreground" />
           <h3 className="text-xl font-bold">Add a new story</h3>
           <p className="mt-2 text-muted-foreground">
-            Click the upload button to start a new adventure.
+            Upload a .txt file to start a new adventure.
           </p>
         </Card>
       </div>

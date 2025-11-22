@@ -9,7 +9,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/dialog';
-import { UploadCloud, Loader2 } from 'lucide-react';
+import { UploadCloud, Loader2, FileText } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export function UploadButton() {
@@ -20,7 +20,7 @@ export function UploadButton() {
   const router = useRouter();
 
   const handleFileSelect = async (file: File | null) => {
-    if (file) {
+    if (file && file.type === 'text/plain') {
       setFileName(file.name);
       setIsUploading(true);
       
@@ -36,7 +36,7 @@ export function UploadButton() {
         // In a real app, you might have a backend that does the analysis
         // and returns an ID. Here we pass the content via query params
         // for demonstration purposes. This has limitations on content size.
-        const storyId = file.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace('.pdf', '');
+        const storyId = file.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace('.txt', '');
 
         // Use setTimeout to give the user feedback on what's happening.
         setTimeout(() => {
@@ -53,6 +53,8 @@ export function UploadButton() {
         console.error("Failed to read file");
         resetState();
       }
+    } else {
+      alert("Please upload a .txt file.");
     }
   };
 
@@ -91,7 +93,7 @@ export function UploadButton() {
           <DialogHeader>
             <DialogTitle>Upload your Story</DialogTitle>
             <DialogDescription>
-              Drag and drop your PDF file or click to browse.
+              Drag and drop your .txt file or click to browse.
             </DialogDescription>
           </DialogHeader>
           <div className="p-4">
@@ -122,12 +124,6 @@ export function UploadButton() {
                     >
                       Mapping settings...
                     </p>
-                    <p
-                      className="animate-pulse"
-                      style={{ animationDelay: '1.7s' }}
-                    >
-                      Unveiling themes...
-                    </p>
                   </div>
                 )}
               </div>
@@ -137,13 +133,13 @@ export function UploadButton() {
                 onDrop={handleDrop}
                 className="relative flex cursor-pointer flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-border p-12 text-center transition-colors hover:border-primary hover:bg-accent"
               >
-                <UploadCloud className="h-12 w-12 text-muted-foreground" />
-                <p className="font-semibold">Drag & drop a PDF file here</p>
+                <FileText className="h-12 w-12 text-muted-foreground" />
+                <p className="font-semibold">Drag & drop a .txt file here</p>
                 <p className="text-sm text-muted-foreground">or</p>
                 <Button variant="default">Browse Files</Button>
                 <input
                   type="file"
-                  accept=".pdf,.txt"
+                  accept=".txt"
                   onChange={handleFileChange}
                   className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                 />
