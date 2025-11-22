@@ -4,32 +4,74 @@ import { ChapterList } from '@/components/story/chapter-list';
 import { CharacterList } from '@/components/story/character-list';
 import { StoryVisualizer } from '@/components/story/story-visualizer';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { analyzeStory } from '@/ai/flows/analyze-story-flow';
+import { Chapter } from '@/lib/types';
+import { notFound } from 'next/navigation';
 
-// Mock data, in a real app this would come from a database based on params.id
-const storyData = {
-  title: 'Alice in Wonderland',
-  content:
-    "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, 'and what is the use of a book,' thought Alice 'without pictures or conversations?' So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her. There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, 'Oh dear! Oh dear! I shall be late!' (when she thought it over afterwards, it occurred to her that she ought to have wondered at this, but at the time it all seemed quite natural); but when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it, and burning with curiosity, she ran across the field after it, and fortunately was just in time to see it pop down a large rabbit-hole under the hedge.",
-  chapters: [
-    { id: 1, title: 'Down the Rabbit-Hole' },
-    { id: 2, title: 'The Pool of Tears' },
-    { id: 3, title: 'A Caucus-Race and a Long Tale' },
-  ],
-  characters: [
-    { name: 'Alice', description: 'A curious young girl.' },
-    { name: 'White Rabbit', description: 'An anxious rabbit in a waistcoat.' },
-    { name: 'Queen of Hearts', description: 'A tyrant who loves beheadings.' },
-  ],
-  settings: ['A river bank', 'A rabbit hole', 'A magical garden'],
+// This is a mock database. In a real app, you'd fetch from a real database.
+const storyCache: Record<string, { title: string; content: string; chapters: Chapter[] }> = {
+  'alice-in-wonderland': {
+    title: 'Alice in Wonderland',
+    content: "Alice was beginning to get very tired of sitting by her sister on the bank...",
+    chapters: [
+      { id: 1, title: 'Down the Rabbit-Hole', summary: "Alice follows a White Rabbit down a hole and enters Wonderland.", characters: [{name: 'Alice', description: 'A curious young girl.'}, {name: 'White Rabbit', description: 'An anxious rabbit in a waistcoat.'}], settings: [{name: 'The river bank', description: 'A peaceful spot where Alice and her sister were sitting.'}, {name: 'The rabbit-hole', description: 'The entrance to Wonderland.'}] },
+      { id: 2, title: 'The Pool of Tears', summary: "Alice shrinks and grows and cries a pool of tears.", characters: [{name: 'Alice', description: 'A curious young girl.'}], settings: [{name: 'A long hall with many doors', description: 'A hall inside the rabbit-hole.'}] },
+    ],
+  },
+   'the-hobbit': {
+    title: 'The Hobbit',
+    content: "In a hole in the ground there lived a hobbit. Not a nasty, dirty, wet hole...",
+    chapters: [
+      { id: 1, title: 'An Unexpected Party', summary: "Bilbo Baggins is visited by Gandalf and a company of dwarves.", characters: [{name: 'Bilbo Baggins', description: 'A hobbit who enjoys a comfortable, unambitious life.'}, {name: 'Gandalf', description: 'A powerful wizard.'}], settings: [{name: 'Bag End', description: "Bilbo's comfortable hobbit-hole."}] },
+      { id: 2, title: 'Roast Mutton', summary: "The dwarves are captured by trolls.", characters: [{name: 'Bilbo Baggins', description: 'A hobbit on an adventure.'}, {name: 'Trolls', description: 'Large, dim-witted creatures.'}], settings: [{name: 'A forest', description: 'The woods where the trolls live.'}] },
+    ],
+  },
 };
+
+
+async function getStory(id: string, content?: string) {
+  if (storyCache[id]) {
+    return storyCache[id];
+  }
+  
+  if (!content) {
+    return null;
+  }
+
+  try {
+    const analysis = await analyzeStory({ storyContent: content });
+    const chaptersWithIds = analysis.chapters.map((chapter, index) => ({
+      ...chapter,
+      id: index + 1,
+    }));
+    
+    storyCache[id] = {
+      title: analysis.title,
+      content,
+      chapters: chaptersWithIds
+    };
+    
+    return storyCache[id];
+
+  } catch (error) {
+    console.error("Failed to analyze story:", error);
+    return null;
+  }
+}
 
 export default async function StoryPage({
   params,
+  searchParams,
 }: {
   params: { id: string };
+  searchParams?: { [key: string]: string | string[] | undefined };
 }) {
-  // In a real app, you would fetch story data based on params.id
-  // const story = await getStory(params.id);
+  const content = searchParams?.content as string | undefined;
+  const storyData = await getStory(params.id, content);
+
+  if (!storyData) {
+    notFound();
+  }
 
   return (
     <div className="container mx-auto max-w-7xl p-4 md:p-8">
@@ -59,7 +101,7 @@ export default async function StoryPage({
           <ChapterList chapters={storyData.chapters} />
         </TabsContent>
         <TabsContent value="characters" className="mt-6">
-          <CharacterList characters={storyData.characters} />
+          <CharacterList chapters={storyData.chapters} />
         </TabsContent>
       </Tabs>
     </div>

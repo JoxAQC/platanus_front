@@ -1,17 +1,27 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Chapter } from '@/lib/types';
 
 interface Character {
   name: string;
   description: string;
 }
 
-export function CharacterList({ characters }: { characters: Character[] }) {
+export function CharacterList({ chapters }: { chapters: Chapter[] }) {
+  const allCharacters = chapters.reduce((acc, chapter) => {
+    chapter.characters.forEach(character => {
+      if (!acc.find(c => c.name === character.name)) {
+        acc.push(character);
+      }
+    });
+    return acc;
+  }, [] as Character[]);
+
   return (
     <Card className="rounded-2xl">
       <CardContent className="p-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {characters.map((character, index) => (
+          {allCharacters.map((character, index) => (
             <div
               key={index}
               className="flex items-center gap-4 rounded-lg border p-4"
@@ -35,6 +45,7 @@ export function CharacterList({ characters }: { characters: Character[] }) {
               </div>
             </div>
           ))}
+           {allCharacters.length === 0 && <p className="col-span-full text-center text-muted-foreground">No characters found in this story.</p>}
         </div>
       </CardContent>
     </Card>

@@ -19,24 +19,40 @@ export function UploadButton() {
   const [fileName, setFileName] = useState<string | null>(null);
   const router = useRouter();
 
-  const handleFileSelect = (file: File | null) => {
+  const handleFileSelect = async (file: File | null) => {
     if (file) {
       setFileName(file.name);
       setIsUploading(true);
-      // Simulate upload
-      setTimeout(() => {
+      
+      const fileReader = new FileReader();
+      fileReader.readAsText(file, 'UTF-8');
+      
+      fileReader.onload = async (e) => {
+        const content = e.target?.result as string;
+        
         setIsUploading(false);
         setIsAnalyzing(true);
-        // Simulate analysis and redirect
+        
+        // In a real app, you might have a backend that does the analysis
+        // and returns an ID. Here we pass the content via query params
+        // for demonstration purposes. This has limitations on content size.
+        const storyId = file.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace('.pdf', '');
+
+        // Use setTimeout to give the user feedback on what's happening.
         setTimeout(() => {
           setIsAnalyzing(false);
           setIsOpen(false);
           setFileName(null);
-          // In a real app, you'd get an ID from the backend
-          const storyId = file.name.toLowerCase().replace(/\s+/g, '-').replace('.pdf', '');
-          router.push(`/story/${storyId}`);
+          
+          const queryParams = new URLSearchParams({ content });
+          router.push(`/story/${storyId}?${queryParams.toString()}`);
         }, 3000);
-      }, 2000);
+      };
+
+      fileReader.onerror = () => {
+        console.error("Failed to read file");
+        resetState();
+      }
     }
   };
 
@@ -83,7 +99,7 @@ export function UploadButton() {
               <div className="flex flex-col items-center justify-center gap-4 text-center">
                 <Loader2 className="h-12 w-12 animate-spin text-primary" />
                 <p className="font-semibold">
-                  {isUploading ? 'Uploading...' : 'Analyzing story...'}
+                  {isUploading ? 'Reading file...' : 'Analyzing story...'}
                 </p>
                 <p className="text-sm text-muted-foreground">{fileName}</p>
                 {isAnalyzing && (
@@ -127,7 +143,7 @@ export function UploadButton() {
                 <Button variant="default">Browse Files</Button>
                 <input
                   type="file"
-                  accept=".pdf"
+                  accept=".pdf,.txt"
                   onChange={handleFileChange}
                   className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                 />
