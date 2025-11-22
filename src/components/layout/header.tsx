@@ -1,89 +1,85 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu } from 'lucide-react';
+import { Home, Newspaper, FileText, Phone, CreditCard, Info, Menu, LayoutDashboard } from 'lucide-react';
 
 export function Header() {
-  const mascot = PlaceHolderImages.find((p) => p.id === 'condor-quipu-mascot');
+  const navLinks = [
+    { href: '/', label: 'Home', icon: <Home className="h-5 w-5" /> },
+    { href: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
+    { href: '#', label: 'Blog', icon: <Newspaper className="h-5 w-5" /> },
+    { href: '#', label: 'Pages', icon: <FileText className="h-5 w-5" /> },
+    { href: '#', label: 'Contact', icon: <Phone className="h-5 w-5" /> },
+    { href: '#', label: 'Plans', icon: <CreditCard className="h-5 w-5" /> },
+    { href: '#', label: 'About', icon: <Info className="h-5 w-5" /> },
+  ];
 
-  const navLinks = (
-    <>
-      <Button
-        variant="ghost"
-        className="text-white hover:bg-white/10 hover:text-white"
-        asChild
-      >
-        <Link href="/library">Library</Link>
-      </Button>
-      <Avatar>
-        <AvatarImage
-          src="https://picsum.photos/seed/profile/100/100"
-          alt="User profile"
-          data-ai-hint="profile avatar"
-        />
-        <AvatarFallback>U</AvatarFallback>
-      </Avatar>
-    </>
+  const desktopNav = (
+    <nav className="hidden items-center gap-1 md:flex">
+      {navLinks.map((link) => (
+        <Button
+          variant={link.label === 'Home' ? 'secondary' : 'ghost'}
+          className={`${
+            link.label === 'Home'
+              ? 'bg-primary/90 text-primary-foreground'
+              : ''
+          } hover:bg-primary/80`}
+          key={link.label}
+          asChild
+        >
+          <Link href={link.href} className="flex items-center gap-2">
+            {link.icon}
+            <span>{link.label}</span>
+          </Link>
+        </Button>
+      ))}
+    </nav>
   );
 
+    const mobileNav = (
+        <nav className="flex flex-col gap-4 pt-10">
+            <Link href="/" className="mb-4 flex items-center justify-center gap-2">
+                <span className="font-headline text-2xl font-bold text-primary">
+                    Kiddie
+                </span>
+            </Link>
+            {navLinks.map((link) => (
+                <Button
+                    variant="ghost"
+                    key={link.label}
+                    asChild
+                    className="w-full justify-start text-lg"
+                >
+                    <Link href={link.href} className="flex items-center gap-4">
+                        {link.icon}
+                        <span>{link.label}</span>
+                    </Link>
+                </Button>
+            ))}
+        </nav>
+    );
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-[#5F9EA0] backdrop-blur supports-[backdrop-filter]:bg-[#5F9EA0]/60">
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          {mascot && (
-            <Image
-              src={mascot.imageUrl}
-              alt={mascot.description}
-              width={40}
-              height={40}
-              className="rounded-full"
-              data-ai-hint={mascot.imageHint}
-            />
-          )}
-          <span className="font-headline text-xl font-bold text-white">
-            StoryQuest
+          <span className="font-headline text-2xl font-bold text-primary">
+            Kiddie
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-4 md:flex">{navLinks}</nav>
+        {desktopNav}
 
         <div className="md:hidden">
           <Sheet>
             <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-white hover:bg-white/10 hover:text-white"
-              >
-                <Menu />
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6"/>
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="border-l-0 bg-[#5F9EA0] text-white"
-            >
-              <nav className="flex flex-col items-center gap-6 pt-10">
-                <Link href="/" className="mb-4 flex items-center gap-2">
-                  {mascot && (
-                    <Image
-                      src={mascot.imageUrl}
-                      alt={mascot.description}
-                      width={40}
-                      height={40}
-                      className="rounded-full"
-                      data-ai-hint={mascot.imageHint}
-                    />
-                  )}
-                  <span className="font-headline text-xl font-bold text-white">
-                    StoryQuest
-                  </span>
-                </Link>
-                {navLinks}
-              </nav>
+            <SheetContent side="right">
+              {mobileNav}
             </SheetContent>
           </Sheet>
         </div>

@@ -1,111 +1,111 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, BookOpen, UploadCloud } from 'lucide-react';
 import Link from 'next/link';
-import { ProgressTracker } from '@/components/progress-tracker';
+import { Heart, Utensils, ToyBrick, Gamepad2 } from 'lucide-react';
+import { UploadButton } from '@/components/upload-button';
+
+const features = [
+  {
+    icon: <Heart className="h-8 w-8 text-white" />,
+    title: 'Great Teachers',
+    description:
+      'Da natum timeam ius. Sed mazim essent recusabo ei, eum et senserit reformi. Eos legere aperiri facilisi in.',
+    bgColor: 'bg-red-400',
+  },
+  {
+    icon: <Utensils className="h-8 w-8 text-white" />,
+    title: 'Delicious Meals',
+    description:
+      'Da natum timeam ius. Sed mazim essent recusabo ei, eum et senserit reformi. Eos legere aperiri facilisi in.',
+    bgColor: 'bg-yellow-400',
+  },
+  {
+    icon: <ToyBrick className="h-8 w-8 text-white" />,
+    title: 'Excellent Programmes',
+    description:
+      'Da natum timeam ius. Sed mazim essent recusabo ei, eum et senserit reformi. Eos legere aperiri facilisi in.',
+    bgColor: 'bg-green-400',
+  },
+  {
+    icon: <Gamepad2 className="h-8 w-8 text-white" />,
+    title: 'Funny Games',
+    description:
+      'Da natum timeam ius. Sed mazim essent recusabo ei, eum et senserit reformi. Eos legere aperiri facilisi in.',
+    bgColor: 'bg-blue-400',
+  },
+];
 
 export default function Home() {
-  const welcomeImage = PlaceHolderImages.find(
-    (p) => p.id === 'welcome-illustration'
-  );
-  const userProgress = 30; // Example progress
+  const heroImage = PlaceHolderImages.find((p) => p.id === 'kiddie-hero');
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 md:p-8">
-      <div className="w-full max-w-6xl">
-        <section className="py-12 text-center md:py-24">
-          <h1 className="font-headline text-4xl font-bold tracking-tighter md:text-6xl mb-4">
-            Unlock the World of Stories
-          </h1>
-          <p className="max-w-2xl mx-auto text-lg text-foreground/80 mb-8">
-            StoryQuest Metabook transforms your favorite tales into interactive
-            visual adventures. Upload a story and begin your quest!
-          </p>
-          <div className="relative inline-block">
+    <div className="flex flex-col items-center">
+      <section
+        className="w-full bg-white relative"
+        style={{
+          backgroundImage: "url('/lined-paper-bg.png')",
+          backgroundRepeat: 'repeat',
+        }}
+      >
+        <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 items-center py-12 md:py-24 gap-8">
+          <div className="text-center md:text-left">
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-800">
+              Welcome to Kiddie!
+            </h1>
+            <p className="text-4xl md:text-6xl font-bold text-primary mt-2">
+              Play, learn
+              <br />
+              and grow together.
+            </p>
             <Button
               asChild
               size="lg"
-              className="px-10 py-6 text-lg rounded-full shadow-lg transition-transform duration-300 hover:scale-105"
+              className="mt-8 bg-yellow-400 text-gray-800 hover:bg-yellow-500"
             >
-              <Link href="/library">
-                Start Your Quest
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
+              <Link href="/dashboard">Join Kiddie</Link>
             </Button>
           </div>
-        </section>
-
-        <section className="grid items-center gap-8 md:grid-cols-2">
-          <div className="flex justify-center">
-            {welcomeImage && (
+          <div className="relative h-64 md:h-96">
+            {heroImage && (
               <Image
-                src={welcomeImage.imageUrl}
-                alt={welcomeImage.description}
-                width={600}
-                height={450}
-                className="rounded-2xl shadow-xl"
-                data-ai-hint={welcomeImage.imageHint}
+                src={heroImage.imageUrl}
+                alt={heroImage.description}
+                fill
+                className="object-contain"
+                data-ai-hint={heroImage.imageHint}
                 priority
               />
             )}
           </div>
-          <div className="flex justify-center">
-            <ProgressTracker progress={userProgress} />
-          </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="py-12 md:py-24">
-          <div className="mb-12 text-center">
-            <h2 className="font-headline text-3xl font-bold md:text-4xl">
-              How It Works
-            </h2>
-          </div>
-          <div className="grid gap-8 text-center md:grid-cols-3">
-            <div className="flex flex-col items-center">
-              <div className="mb-4 rounded-full bg-white p-4 shadow-md">
-                <UploadCloud className="h-10 w-10 text-primary" />
-              </div>
-              <h3 className="mb-2 text-xl font-bold">1. Upload a Story</h3>
-              <p className="text-foreground/80">
-                Easily upload any story in PDF format and let the magic begin.
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="mb-4 rounded-full bg-white p-4 shadow-md">
-                <BookOpen className="h-10 w-10 text-primary" />
-              </div>
-              <h3 className="mb-2 text-xl font-bold">2. Explore Visually</h3>
-              <p className="text-foreground/80">
-                See your story&apos;s chapters, characters, and settings come to
-                life.
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="mb-4 rounded-full bg-white p-4 shadow-md">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="40"
-                  height="40"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-primary"
+      <section className="w-full py-16 md:py-24 bg-gray-50">
+        <div className="container mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-12">
+            Why Love Us
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {features.map((feature, index) => (
+              <div key={index} className="flex flex-col items-center">
+                <div
+                  className={`w-24 h-24 rounded-full flex items-center justify-center ${feature.bgColor}`}
                 >
-                  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.2 1.2L3 12l5.8 1.9a2 2 0 0 1 1.2 1.2L12 21l1.9-5.8a2 2 0 0 1 1.2-1.2L21 12l-5.8-1.9a2 2 0 0 1-1.2-1.2Z" />
-                </svg>
+                  {feature.icon}
+                </div>
+                <h3 className="text-xl font-bold mt-4 mb-2 text-gray-700">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-500 text-sm leading-relaxed">
+                  {feature.description}
+                </p>
               </div>
-              <h3 className="mb-2 text-xl font-bold">3. Create with AI</h3>
-              <p className="text-foreground/80">
-                Generate stunning visual prompts from any part of your story.
-              </p>
-            </div>
+            ))}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+      <UploadButton />
     </div>
   );
 }

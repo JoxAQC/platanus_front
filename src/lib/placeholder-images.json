@@ -1,58 +1,28 @@
 {
   "placeholderImages": [
     {
-      "id": "welcome-illustration",
-      "description": "A child reading a book under a tree, with fantastical elements around.",
-      "imageUrl": "https://images.unsplash.com/photo-1760267973986-5370a55550f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZWFkaW5nJTIwY2hpbGR8ZW58MHx8fHwxNzYzODQzNDM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "reading child"
-    },
-    {
-      "id": "condor-quipu-mascot",
-      "description": "A friendly condor character holding a quipu.",
-      "imageUrl": "https://images.unsplash.com/photo-1581342028699-30d895aad5c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb25kb3IlMjBtYXNjb3R8ZW58MHx8fHwxNzYzODQzNDM2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "condor mascot"
+      "id": "kiddie-hero",
+      "description": "Two young children playing with colorful block toys on the floor.",
+      "imageUrl": "https://images.unsplash.com/photo-1509676942850-ca79d4741746?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjaGlsZHJlbiUyMHBsYXlpbmclMjB0b3lzfGVufDB8fHx8MTc2Mzg0MzY1NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "children playing toys"
     },
     {
       "id": "treasure-chest-empty",
-      "description": "An empty treasure chest.",
-      "imageUrl": "https://images.unsplash.com/photo-1632809199725-72a4245e846b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0cmVhc3VyZSUyMGNoZXN0fGVufDB8fHx8MTc2Mzc3NTAzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "treasure chest"
+      "description": "An empty wooden treasure chest with its lid open.",
+      "imageUrl": "https://images.unsplash.com/photo-1613738053817-7f0983aa456d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxlbXB0eSUyMHRyZWFzdXJlJTIwY2hlc3R8ZW58MHx8fHwxNzYzODQzNjU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "empty treasure chest"
     },
     {
       "id": "treasure-chest-filling",
-      "description": "A treasure chest partially filled with gold coins.",
-      "imageUrl": "https://images.unsplash.com/photo-1624365169298-a6318708491b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0cmVhc3VyZSUyMGNoZXN0JTIwY29pbnN8ZW58MHx8fHwxNzYzODQzNDM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A wooden treasure chest being filled with gold coins and jewels.",
+      "imageUrl": "https://images.unsplash.com/photo-1763571588783-9f21962b34e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0cmVhc3VyZSUyMGNoZXN0JTIwY29pbnN8ZW58MHx8fHwxNzYzODQzNDM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "treasure chest coins"
     },
     {
       "id": "treasure-chest-full",
-      "description": "A treasure chest overflowing with gold coins.",
-      "imageUrl": "https://images.unsplash.com/photo-1636298313387-a6cb9b718efa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0cmVhc3VyZSUyMGNoZXN0JTIwZnVsbHxlbnwwfHx8fDE3NjM4NDM0MzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "treasure chest full"
-    },
-    {
-      "id": "upload-icon",
-      "description": "An icon for uploading a file.",
-      "imageUrl": "https://images.unsplash.com/photo-1762330469300-2732c258c686?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx1cGxvYWQlMjBpY29ufGVufDB8fHx8MTc2Mzc1NDkyMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "upload icon"
-    },
-    {
-      "id": "chapter-icon-1",
-      "description": "Icon for a forest chapter.",
-      "imageUrl": "https://images.unsplash.com/photo-1711715337544-e6c99dbd801a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmb3Jlc3QlMjBpY29ufGVufDB8fHx8MTc2Mzg0MzQzNnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "forest icon"
-    },
-    {
-      "id": "chapter-icon-2",
-      "description": "Icon for a castle chapter.",
-      "imageUrl": "https://images.unsplash.com/photo-1708417595888-0a6dc31fdbb8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXN0bGUlMjBpY29ufGVufDB8fHx8MTc2Mzg0MzQzNnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "castle icon"
-    },
-    {
-      "id": "chapter-icon-3",
-      "description": "Icon for a space chapter.",
-      "imageUrl": "https://images.unsplash.com/photo-1707733260992-73ff6dbed163?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzcGFjZSUyMGljb258ZW58MHx8fHwxNzYzODQzNDM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "space icon"
+      "description": "A wooden treasure chest overflowing with gold coins, jewels, and other treasures.",
+      "imageUrl": "https://images.unsplash.com/photo-1757032638934-88d6b92ed775?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmdWxsJTIwdHJlYXN1cmUlMjBjaGVzdHxlbnwwfHx8fDE3NjM4NDM2NTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "full treasure chest"
     }
   ]
 }
